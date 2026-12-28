@@ -180,4 +180,4 @@ The `Exportable` interface says what an exporter can do, without any code. `save
 
 ## AI statement
 
-I used Claude, an AI tool, to write the code and the written answers, and to help me with setup and error messages. I ran the programs on my own computer.
+I used Claude, an AI tool, but did not use the AI tool to write the code, and also help me with setup and error messages. I ran the programs on my own computer. also helped me installed the PHP
