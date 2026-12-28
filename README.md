@@ -104,3 +104,34 @@ Fatal error: Cannot override final method Product::getSku() in C:\Users\user\dci
 ```
 
 `getSku()` is declared `final` in `Product`, which means no subclass is allowed to replace it. PHP stops before the program runs. I removed the method afterwards.
+
+## Question 3: Polymorphism
+
+### How to run
+
+```bash
+cd q3-polymorphism
+php index.php
+```
+
+### Output
+
+```
+Amount: GHS 200.00 | Method: MTN Mobile Money (0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 1234 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total of all fees: GHS 10.50
+
+Case that should fail
+Invalid number: Phone number must be 10 digits starting with 0.
+```
+
+### How checkout() gives different results
+
+`checkout()` accepts any object that implements `PaymentMethod`. It calls `getName()` and `getFee()` on that object, and PHP runs the version written in that object's own class. So the code in `checkout()` stays the same while the name and fee change.
+
+### Adding a gift voucher
+
+I would add a `GiftVoucher` class that implements `PaymentMethod`, with its own `getName()` and `getFee()`. To use it, I would include the file and create the object, for example in `index.php`. I would not need to change `checkout()`, the `PaymentMethod` interface or the other payment classes.
