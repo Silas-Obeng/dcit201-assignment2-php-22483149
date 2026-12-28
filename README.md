@@ -51,10 +51,6 @@ Readonly ID: Cannot modify readonly property StudentRecord::$studentId
 
 `$studentId` is public readonly because other code may need to read it, but it must never change. `$scores` is private so that scores can only be added through `addScore()`, which checks them first. It cannot be readonly because the array changes each time a score is added.
 
-## AI statement
-
-I used Claude, an AI tool, but it did not write the code for me, and to help me with setup and error messages. I ran the programs on my own computer.
-
 ## Question 2: Inheritance
 
 ### How to run
@@ -135,3 +131,53 @@ Invalid number: Phone number must be 10 digits starting with 0.
 ### Adding a gift voucher
 
 I would add a `GiftVoucher` class that implements `PaymentMethod`, with its own `getName()` and `getFee()`. To use it, I would include the file and create the object, for example in `index.php`. I would not need to change `checkout()`, the `PaymentMethod` interface or the other payment classes.
+
+## Question 4: Abstraction
+
+### How to run
+
+```bash
+cd q4-abstraction
+php index.php
+```
+
+### Output
+
+```
+ID,Name,Score
+10000001,Ama Mensah,85
+10000002,Kofi Boateng,72
+10000003,Efua Owusu,91
+Records: 3. Generated on 2026-12-28
+
+Saved: output/lab-scores.csv
+
+# Lab Scores
+
+| ID | Name | Score |
+| --- | --- | --- |
+| 10000001 | Ama Mensah | 85 |
+| 10000002 | Kofi Boateng | 72 |
+| 10000003 | Efua Owusu | 91 |
+
+Records: 3. Generated on 2026-12-28
+
+Saved: output/lab-scores.md
+
+Case that should fail
+Cannot instantiate abstract class ReportExporter
+```
+
+The saved files are in `q4-abstraction/output`.
+
+### Why export() is final and the format methods are abstract
+
+`export()` is `final` because the steps (header, rows, footer) must be the same for every report, so no subclass may change them. `formatHeader()` and `formatRow()` are `abstract` because the formatting differs, so each subclass must write its own version.
+
+### Interface, abstract class and trait
+
+The `Exportable` interface says what an exporter can do, without any code. `saveReport()` depends only on it. The `ReportExporter` abstract class holds the shared code and properties (title, date, `export()` and the footer) and leaves the formatting to its subclasses. It cannot be instantiated. The `Timestampable` trait is a reusable piece of code, `stamp()`, that any class can include, even one outside this family.
+
+## AI statement
+
+I used Claude, an AI tool, to write the code and the written answers, and to help me with setup and error messages. I ran the programs on my own computer.
